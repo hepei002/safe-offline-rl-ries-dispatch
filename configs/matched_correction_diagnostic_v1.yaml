@@ -1,0 +1,21 @@
+name: matched_correction_diagnostic_v1
+source_chunk: results/jes_rebuild/credible_v2_expanded/robin_gmt_2016_noise00
+source_audit: analysis/credible_v2_expanded/robin_gmt_2016_noise00/audit.json
+source_trajectory_modes: [mip, cached_lp]
+actor_seeds: [0, 1]
+decision_steps: [4, 12, 20]
+numeric_reserve_eur_per_remaining_hour: 0.001
+milp_time_limit_s: 60.0
+lp_time_limit_s: 10.0
+results_dir: analysis/matched_correction_diagnostic_v1
+scope: >
+  Retrospective matched-state development diagnostic using complete audited
+  V2 Robin GMT states and the unchanged V2.1 physical/numeric adapter.
+  Same current posterior, nominal forecast, previous outputs, proposal,
+  cached continuation and remaining allowance in both solves. No hidden
+  true state, demand, capacity or parameter enters either optimizer.
+limits:
+  - Not a new closed-loop rollout, a timing benchmark or final confirmation.
+  - V2 source trajectories are not relabelled as V2.1 trajectories.
+  - Refinement and solver failures remain explicit; solver success alone is not a global optimality proof.
+  - The same physical state may recur in correlated trajectory views.

@@ -1,0 +1,20 @@
+schema_version: 2
+name: yearround_2018_common_budget_v2
+output_dir: data/processed/offline_yearround_v2
+year: 2018
+expert_days_per_month: 15
+selection: evenly_spaced_day_numbers_1_through_month_length_minus_2
+mixed_positions_within_month: [0, 3, 7, 11, 14]
+validation_positions_within_month: [5, 7, 9]
+mixed_policies: [rolling_mpc, noisy_rolling_mpc, rule_based, safe_random]
+mixed_policy_assignment: global_monthly_slot_index_modulo_four
+expert_policy: perfect_information_lp
+episode_hours: 24
+lookahead_hours: 47
+generation_seed: 20261126
+cost_semantics: legacy_operating_reward_with_explicit_full_cost_columns
+inventory_settlement: applied_by_training_protocol_not_raw_log
+interpretation: >
+  Same 180 expert / 60 mixed episode budget as the old January-June prototype,
+  but with all twelve months represented and calendar-disjoint monthly holdouts.
+  This is a development-data correction, not an untouched deployment test.

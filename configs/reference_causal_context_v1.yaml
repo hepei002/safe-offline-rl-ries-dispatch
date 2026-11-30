@@ -1,0 +1,25 @@
+name: reference_causal_context_v1
+dataset_dir: data/processed/offline_yearround_v3_causal_context
+results_dir: results/epsr_rebuild/reference_causal_context_v1
+algorithms: [bc, td3_bc, iql, cql]
+pilot_seeds: [0, 1]
+final_required_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+regimes: [expert_mixed, expert_only]
+hidden_dim: 256
+batch_size: 256
+reward_scale: 0.001
+torch_threads: 1
+maximum_updates: 20000
+checkpoints: [1000, 5000, 10000, 20000]
+curve_stride: 25
+heartbeat_stride: 250
+observation_contract: causal_nominal_remaining_episode_182_channels_v1
+feature_order: exact_manifest_order_NOT_alphabetical_extra_column_order
+reward_contract: same_original_reward_plus_endpoint_valuation_no_new_ramp_penalty
+validation: 36 balanced 2018 calendar holdouts; no 2019 fitting/selection
+selection: not frozen until all required seeds/checkpoints exist and learning adequacy is reviewed
+scope: >
+  Controlled observation-contract repair, not a new algorithm. Matched-model
+  development evaluation; a completed budget or improved action MSE does not
+  certify policy adequacy. Raw ramp/balance/SOC and requested-vs-realized storage
+  power are independently recorded. 2017 BDG2 deployment outcomes remain reserved.

@@ -1,0 +1,14 @@
+name: causal_forecast_diagnostic_v1
+cases: [germany_2018, robin_gmt_2016, robin_civil_2016]
+forecast: equal_weight_previous_day_and_week_same_UTC_hour
+origin: one_fixed_24_hour_origin_per_declared_day
+date_rule: identical_twelve_monthly_dates_as_credible_v21_no_replacement
+missing_rule: retain_ineligible_day_and_reason_no_imputation
+envelope_reference: configs/physical_backup_development.yaml
+output_dir: analysis/causal_forecast_diagnostic_v1
+limits:
+  - Forecast-only diagnostic; no controller was dispatched using these forecasts.
+  - No weights, bounds or dates fitted to these errors.
+  - Two Robin clock views are one cluster, not independent sites.
+  - Coverage is exogenous only, not joint device/state coverage or safety.
+  - Synthetic price schedule is known; not forecast from actual future prices.

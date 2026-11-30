@@ -1,0 +1,40 @@
+schema_version: 1
+name: physical_backup_annual_development_v1
+dataset_calendar: data/processed/offline_yearround_v3/calendar_plan.csv
+results_dir: results/epsr_rebuild/physical_backup_annual_development_v1
+date_rule: all_36_2018_validation_dates
+episode_hours: 24
+seeds: [0]
+scenarios: [in_distribution, compound_stress]
+model_conditions: all_13_declared_mismatches
+modes:
+  nominal_1h: {horizon_hours: 1, bounded: false}
+  nominal_6h: {horizon_hours: 6, bounded: false}
+  bounded_1h: {horizon_hours: 1, bounded: true}
+  bounded_6h: {horizon_hours: 6, bounded: true}
+envelope:
+  load_error_upper: 0.20
+  renewable_error_lower: 0.30
+  cop_error_lower: 0.20
+  chp_parameter_error_lower: 0.10
+  storage_efficiency_error_lower: 0.20
+  exogenous_relative_noise_bound: 0.09
+  soc_measurement_relative_error_bound: 0.09
+storage_capacity_lower_factor: 0.80
+information_contract: >
+  Every controller can access the same 24h nominal forecast trajectory, nominal
+  equipment data, measured SOC and previously measured CHP/heat-pump outputs.
+  The 1h controllers deliberately ignore future nominal forecasts. Hidden
+  actual trajectories and parameters are available only to simulator/auditor.
+forecast_provenance: >
+  Nominal future trajectories are constructed from the unperturbed public
+  2018 series, not archived real forecasts. Actual trajectories receive the
+  declared hidden biases/disturbances. This is a controlled information study,
+  not evidence of real-world forecast accuracy.
+limitations:
+  - Engineering uncertainty bounds, not empirically calibrated confidence regions.
+  - Gaussian disturbances are unbounded; bounded guarantees are conditional.
+  - Common usable-inventory inner window can be conservatively infeasible.
+  - A finite-horizon plan is not a recursive-feasibility certificate.
+  - No CHP commitment, thermal hydraulics, feeder or AC-OPF guarantee.
+  - A single disturbance seed is development screening, not final statistical evidence.

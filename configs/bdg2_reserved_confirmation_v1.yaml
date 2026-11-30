@@ -1,0 +1,39 @@
+name: bdg2_reserved_confirmation_v1
+clock_audit: analysis/bdg2_clock_views_v1/audit.json
+clock_data: data/processed/bdg2_clock_views_v1
+system_reference: data/processed/bdg2_case_v1/system.yaml
+selection_reference: analysis/reference_causal_context_v1/td3bc_selection_v1/selection.json
+reserved_year: 2017
+views: [fixed_standard_GMT, civil_Europe_London]
+calendar_rule: earliest_common_complete_UTC_day_of_each_month_in_existing_input_eligibility_table_no_outcome_selection
+required_common_dates: 12
+actor_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+hidden_conditions:
+  - {name: matched, storage_parameter_multiplier: 1.0}
+  - {name: storage_only_85, storage_parameter_multiplier: 0.85}
+baseline_modes: [mpc, cached_only]
+proposal_sources: [learned, nominal_mpc]
+proposal_modes: [raw, mip, cached_lp]
+noise_seed: 0
+relative_cost_budget: 0.05
+lp_time_limit_s: 10.0
+uncertainty_reference: configs/physical_backup_development.yaml
+cost_reference: configs/behavior_policies.yaml
+results_dir: results/jes_rebuild/bdg2_reserved_confirmation_v1
+expected_episodes: 1680
+expected_hours: 40320
+scope: >
+  Locked-checkpoint cross-source held-out-year transfer, NOT a chronological
+  real deployment (the source policies use German 2018 data). Prepared 2017
+  clock inputs have not been used for controller outcomes or equipment sizing.
+  This is a controlled nominal-information confirmation: public daily target
+  profiles are explicitly supplied as perfect nominal exogenous trajectories,
+  not claimed to be archived operational or causal historical predictions.
+  Forecast realism is examined separately by the completed 320-episode study.
+  Only storage capacity and both efficiencies change in storage_only_85; no
+  extra exogenous or sensor noise, device sizing, reward or boundary fitting.
+  Both Robin clocks remain views of ONE measured cluster with modeled devices.
+  Reuse unchanged V2.1 run_episode and model mismatch factory; freeze the selected
+  ten models BEFORE executing a single 2017 controller episode. Preserve all
+  initial non-admission, coverage and uncertified fallback outcomes. No final
+  policy is called adequately trained solely because it was ranked first.

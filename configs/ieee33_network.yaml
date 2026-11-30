@@ -1,0 +1,26 @@
+schema_version: 1.0
+network:
+  name: Adapted IEEE 33-bus radial distribution feeder
+  base_voltage_kv: 22.0
+  base_power_mva: 10.0
+  voltage_min_pu: 0.95
+  voltage_max_pu: 1.05
+  branch_current_limit_pu: 1.0
+  tolerance: 1.0e-9
+  max_iterations: 100
+  load_power_factor: 0.95
+  heat_pump_power_factor: 0.98
+  device_buses:
+    chp: 6
+    heat_pump: 18
+    pv: 25
+    wind: 33
+    battery: 30
+  note: >
+    One-based bus numbering and branch/load proportions follow the conventional
+    IEEE 33-bus feeder. The nominal voltage is adapted to 22 kV so that the
+    feeder rating is commensurate with the documented 10 MW regional park;
+    this adaptation must be stated explicitly in the manuscript.
+    Hourly base electric load is distributed using the nominal feeder-load
+    proportions; controllable devices are placed at the documented buses.
+

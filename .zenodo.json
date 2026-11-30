@@ -1,0 +1,33 @@
+{
+  "title": "Storage command realizability: software and aggregate numerical results",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "version": "jes-source-v1.0.0",
+  "publication_date": "2026-11-30",
+  "creators": [
+    {
+      "name": "He, Pei",
+      "affiliation": "Northwestern Polytechnical University"
+    },
+    {
+      "name": "Li, Kai",
+      "affiliation": "Guangzhou Shipyard International Company Limited"
+    },
+    {
+      "name": "Wang, Xiaodong",
+      "affiliation": "Ningbo Institute of Northwestern Polytechnical University"
+    },
+    {
+      "name": "Guo, Yangming",
+      "affiliation": "Ningbo Institute of Northwestern Polytechnical University"
+    }
+  ],
+  "description": "<p>Version-matched research software and aggregate results for storage-command realizability under uncertain capacity and clipped energy reports. This is not the full saved-evidence bundle. Hourly inputs, offline transitions, trained weights, per-step traces and solver arrays are excluded pending source-specific downstream sharing review. No manuscript or submission materials are included.</p><p>The software is MIT; supplied aggregate tables have a separate CC BY 4.0 notice. Upstream notices retain their own terms. Conditional aggregate-model results are not field certification, and no RL economic superiority or training adequacy is claimed.</p>",
+  "keywords": [
+    "energy storage",
+    "electricity-heat scheduling",
+    "command realizability",
+    "reproducible software"
+  ]
+}

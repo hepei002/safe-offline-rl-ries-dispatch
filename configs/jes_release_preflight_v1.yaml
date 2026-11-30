@@ -1,0 +1,38 @@
+name: jes_release_preflight_v1
+core_reference: configs/credible_v21_expanded.yaml
+forecast_reference: configs/causal_forecast_control_v1.yaml
+confirmation_reference: configs/bdg2_reserved_confirmation_v1.yaml
+training_root: results/epsr_rebuild/reference_causal_context_v1
+checkpoint_updates: [1000, 5000, 10000, 20000]
+training_groups:
+  - {regime: expert_mixed, algorithm: td3_bc, seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  - {regime: expert_mixed, algorithm: bc, seeds: [0, 1]}
+  - {regime: expert_only, algorithm: bc, seeds: [0, 1]}
+  - {regime: expert_mixed, algorithm: iql, seeds: [0, 1]}
+  - {regime: expert_mixed, algorithm: cql, seeds: [0, 1]}
+input_roots:
+  - data/processed/exogenous
+  - data/processed/metadata
+  - data/processed/offline_yearround_v3
+  - data/processed/offline_yearround_v3_causal_context
+  - data/processed/bdg2_clock_views_v1
+  - data/processed/bdg2_case_v1
+  - data/processed/bdg2_reserved_confirmation_v1
+extra_evidence:
+  - {path: analysis/jes_external_inputs_v1/verification.json, field: inputs, expected: 1, status_prefix: PASSED}
+  - {path: analysis/matched_correction_diagnostic_v1/full/audit/audit.json, field: states, expected: 2160, status_prefix: PASSED}
+  - {path: analysis/storage_admission_sensitivity_v1/germany_2018/audit.json, field: problems, expected: 384, status_prefix: PASSED}
+  - {path: analysis/storage_admission_sensitivity_v1/robin_gmt_2016/audit.json, field: problems, expected: 384, status_prefix: PASSED}
+  - {path: analysis/causal_forecast_diagnostic_v1/verification.json, status_prefix: PASSED}
+  - {path: analysis/credible_v21_expanded/full_analysis/manifest.json, field: episodes, expected: 12672}
+  - {path: analysis/bdg2_reserved_confirmation_v1/full_analysis/manifest.json, field: episodes, expected: 1680}
+  - {path: analysis/reference_causal_context_v1/final_learning_analysis/manifest.json, field: models, expected: 72}
+privacy_rules:
+  - Exclude all manuscript and submit-prefixed directories, including nested copies.
+  - Exclude credentials, agent metadata, version control internals and raw downloads.
+  - Do not include or silently relicense raw/derived third-party files as MIT code.
+  - Prepared inventory is not an archive, a public deposit, or authorization to publish.
+scope: >
+  Local readiness and checksum inventory only. It does not replace the complete
+  per-study auditors, a clean-extraction reproduction test, licence review,
+  final author approval, or a version-matched public DOI. No network write.

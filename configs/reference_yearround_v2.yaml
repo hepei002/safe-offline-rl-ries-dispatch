@@ -1,0 +1,29 @@
+schema_version: 2
+name: reference_yearround_v2
+dataset_dir: data/processed/offline_yearround_v2
+results_dir: results/epsr_rebuild/reference_yearround_v2
+algorithms: [bc, td3_bc, iql, cql]
+final_required_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+pilot_seeds: [0, 1]
+hidden_dim: 256
+batch_size: 256
+learning_rate: 0.0003
+reward_scale: 0.001
+torch_threads: 1
+maximum_updates: 20000
+checkpoints: [1000, 5000, 10000, 20000]
+curve_stride: 25
+heartbeat_stride: 250
+development_dates: all_36_monthly_calendar_holdouts
+primary_data_regime: expert_mixed
+secondary_data_regime: expert_only
+primary_cost: operating_cost_plus_common_terminal_inventory
+additional_cost: operating_cost_plus_lp_regularizers_plus_common_terminal_inventory
+checkpoint_selection: lowest_mean_2018_unsafe_rate_then_settled_cost_then_fewer_updates
+selection_requires: all_ten_seeds_at_every_checkpoint
+adequacy_warning: >
+  A completed update budget is not a convergence or adequate-learning claim.
+  Inspect held-out return, carrier shortfalls, state drift and checkpoint stability.
+heldout_claim: >
+  No 2019 data enter fitting or selection. The already inspected 2019 archive
+  is not a new blind confirmatory test of a redesigned controller.

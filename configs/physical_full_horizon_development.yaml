@@ -1,0 +1,15 @@
+name: physical_full_horizon_development_v1
+base_results_dir: results/epsr_rebuild/physical_backup_annual_development_v1
+results_dir: results/epsr_rebuild/physical_full_horizon_development_v1
+modes:
+  nominal_24h: {horizon_hours: 24, bounded: false}
+  bounded_24h: {horizon_hours: 24, bounded: true}
+scope: >
+  Extend the entire 36-date, two-scenario, thirteen-model-condition development
+  grid, not only failed cases. Receding planning uses the remaining nominal
+  trajectory of the same 24h episode, never hidden actual futures. Same
+  measurements, cost, endpoint valuation, envelope and solver as the 1h/6h run.
+limitations:
+  - Single disturbance seed and constructed nominal forecasts, not a blind test.
+  - No terminal safe set or recursive-feasibility claim.
+  - Latencies collected under concurrent workloads are descriptive only.

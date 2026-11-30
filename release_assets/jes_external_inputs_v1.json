@@ -1,0 +1,18 @@
+{
+  "name": "jes_external_inputs_v1",
+  "scope": "Supplemental runtime dependency discovered by independent-directory verification; not retrospectively inserted into frozen per-run source maps. Raw downloads are not redistributed with the code/output candidate.",
+  "assets": [
+    {
+      "id": "opsd_time_series_2020_10_06",
+      "path": "data/raw/opsd/time_series_60min_singleindex.csv",
+      "url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv",
+      "version_doi": "10.25832/time_series/2020-10-06",
+      "bytes": 130339665,
+      "sha256": "6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8",
+      "original_hash_record": "data/processed/metadata/quality_report_2017_2019.json",
+      "runtime_use": "German load_dispatch_inputs additionally reads solar/wind installed capacity and actual generation from this table to scale renewable availability.",
+      "required_for": ["German controlled and forecast replay", "German initial sensitivity audit", "historical forecast diagnostic verification", "German data and offline-context reconstruction"],
+      "rights": "Source-specific OPSD/original-provider terms; obtain from upstream, retain dataset attribution. Not relicensed as project MIT code."
+    }
+  ]
+}

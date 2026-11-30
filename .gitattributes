@@ -1,0 +1,2 @@
+# Preserve exact frozen source/CSV bytes; do not normalize LF/CRLF on this tag.
+* -text

@@ -1,0 +1,18 @@
+name: bdg2_robin_timestamp_audit_v1
+site: Robin
+meter_timezone_metadata: Europe/London
+source_weather_documentation: https://github.com/buds-lab/building-data-genome-project-2/wiki/Weather-features
+source_paper_author_version: https://arxiv.org/html/2006.02273v4
+observed_semantics:
+  weather: local timezone with DST ignored, explicitly documented in provider wiki
+  meters: naive local timezone, physical DST treatment not explicitly resolved
+candidate_interpretations:
+  - fixed_local_standard_time_GMT
+  - civil_Europe_London_with_ambiguous_nonexistent_rows_flagged
+primary_interpretation: unresolved_do_not_label_as_verified_physical_UTC
+rules:
+  - Preserve source timestamps and readings unchanged.
+  - Do not shift already-standard-time weather as if it were civil DST data.
+  - Do not invent repeated-hour readings or interpolate a guessed UTC identity.
+  - Resolve normalization-code evidence or explicitly bound both clock interpretations before simulation claims.
+  - Keep 2017 performance reserved; clock interpretation must not be selected by controller performance.

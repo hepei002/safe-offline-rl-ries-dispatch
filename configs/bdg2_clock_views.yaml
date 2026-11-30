@@ -1,0 +1,24 @@
+name: bdg2_robin_clock_views_v1
+qualification: analysis/bdg2_candidate_qualification_v1/qualification.json
+source_dir: data/raw/bdg2_9b97ccbe
+output_dir: data/processed/bdg2_clock_views_v1
+audit_dir: analysis/bdg2_clock_views_v1
+site: Robin
+timezone: Europe/London
+years_local: [2016, 2017]
+views: [fixed_standard_GMT, civil_Europe_London]
+weather_clock: fixed_standard_GMT
+required_weather: [airTemperature]
+calibration_year: 2016
+reserved_year: 2017
+episode_hours: 24
+lookahead_hours: 24
+rules:
+  - These are conditional time interpretations, not verified physical UTC identities.
+  - Keep source rows, timestamps, units and validity masks; never interpolate or impute.
+  - Mark civil-time ambiguous and nonexistent meter rows as unmappable.
+  - Weather is explicitly documented as local standard time; do not apply civil DST to weather.
+  - Aggregate only when every selected meter reading is finite and nonnegative.
+  - Evaluate common complete UTC daily episodes, not whichever interpretation performs better.
+  - 2017 eligibility uses input completeness only; never use 2017 controller outcomes for selection.
+  - No renewable generation, COP, equipment parameters or energy tariffs are inferred from these meter files.

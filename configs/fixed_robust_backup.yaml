@@ -1,0 +1,25 @@
+schema_version: 1
+name: fixed_conservative_plant_backup_v1
+scope: aggregate_carrier_adequacy_only
+interpretation: >
+  A fixed engineering-envelope comparator, not the proposed contribution.
+  Bounds are stress-design assumptions, not estimated field uncertainty.
+  No unconditional safety claim, no recursive feasibility claim, and no
+  feeder certification follow from this one-step backup.
+envelope:
+  load_error_upper: 0.20
+  renewable_error_lower: 0.30
+  cop_error_lower: 0.20
+  chp_parameter_error_lower: 0.10
+  storage_efficiency_error_lower: 0.20
+  exogenous_relative_noise_bound: 0.09
+  soc_measurement_relative_error_bound: 0.09
+  storage_capacity_assumption: no_larger_than_nominal
+accounting:
+  common_inventory_settlement: true
+  reference_recharge_cop: 3.0
+notes:
+  - Gaussian disturbances are unbounded; the finite noise envelope is conditional.
+  - Capacity is retained at its nominal upper bound for conservative power clipping.
+  - SOC measurements remain nominal-controller information, not hidden actual values.
+  - Development screening uses 2018 dates only; 2019 outcomes are not a fresh test.

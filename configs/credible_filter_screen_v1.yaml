@@ -1,0 +1,26 @@
+name: credible_filter_seasonal_screen_v1
+results_dir: results/epsr_rebuild/credible_filter_screen_v1
+calendar: data/processed/offline_yearround_v3/calendar_plan.csv
+quarter_months: [1, 4, 7, 10]
+date_rule: first validation date in each declared quarter month; input/calendar only
+scenarios: [in_distribution, compound_stress]
+mismatches: [matched, load_underforecast_20, compound_mismatch]
+noise_seeds: [0]
+actor_seed: 0
+checkpoints: [1000, 5000]
+algorithm: td3_bc
+policy_dir: results/epsr_rebuild/reference_causal_context_v1/expert_mixed/td3_bc
+relative_cost_budget: 0.05
+uncertainty_reference: configs/physical_backup_development.yaml
+baseline_modes: [upper_mpc_persistent, legacy_bounded_24h]
+policy_modes: [raw_context, credible_filter, credible_filter_reset, credible_filter_no_ledger, credible_filter_1h, nominal_filter_24h]
+scope: >
+  Four-season 2018 development falsification screen, not final evidence or
+  learned-backbone adequacy. Two fixed checkpoints, actor seed 0 and noise seed
+  0. Physical baselines run once per case, not copied as actor replications.
+limits:
+  - Fixed constructed nominal forecasts within a 24h episode, not updated real forecast archives.
+  - Bounded plant/meter/numerical assumptions; Gaussian test disturbances may lie outside bounds.
+  - Cost ledger bounds realized full inventory-settled cost by a conservative initial upper-cost budget, NOT 5% of actual MPC operating cost.
+  - No AC/hydraulics/commitment/infinite-horizon safety claim or formal machine-code verification.
+  - No novelty or submission-readiness claim from a successful screen alone.

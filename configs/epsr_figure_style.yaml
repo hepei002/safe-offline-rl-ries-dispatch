@@ -1,0 +1,37 @@
+schema_version: 1.0
+publication: Electric Power Systems Research
+column_mode: double
+font_family: DejaVu Sans
+font_sizes_pt:
+  panel_label: 9.0
+  axis_label: 8.0
+  tick: 7.0
+  legend: 7.0
+line_width_pt: 0.9
+formats: [pdf, svg, png]
+dpi: 600
+palette:
+  primary: "#1F6F8B"
+  secondary: "#D9822B"
+  safety: "#2A9D8F"
+  warning: "#C44E52"
+  baseline: "#7A7F87"
+  light_blue: "#DDEBF2"
+  light_teal: "#DDEFEA"
+  light_orange: "#F7E6D2"
+  light_gray: "#EEF0F2"
+method_colors:
+  support_aware: "#1F6F8B"
+  network_support_aware: "#2A9D8F"
+  full_backup: "#D9822B"
+  shortfall_only: "#7A7F87"
+  fixed_alpha: "#8C6BB1"
+  random_matched_budget: "#B6B8BA"
+  behavior_fallback: "#4C78A8"
+  simplex_switch: "#E3A857"
+  raw: "#4A4A4A"
+  td3_bc: "#1F6F8B"
+  cql: "#D9822B"
+  bc: "#7A7F87"
+  iql: "#8C6BB1"
+

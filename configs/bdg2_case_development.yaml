@@ -1,0 +1,54 @@
+name: bdg2_robin_physical_development_v1
+clock_audit: analysis/bdg2_clock_views_v1/audit.json
+clock_data: data/processed/bdg2_clock_views_v1
+output_dir: data/processed/bdg2_case_v1
+results_dir: results/epsr_rebuild/bdg2_physical_development_v1
+calibration_year: 2016
+reserved_year: 2017
+development_dates: first_common_complete_UTC_day_in_each_1_10_11_20_21_end_bin_of_2016
+seeds: [0]
+scenarios: [in_distribution, compound_stress]
+mismatches: [matched, load_underforecast_20, compound_mismatch]
+modes:
+  nominal_1h: {horizon_hours: 1, bounded: false}
+  nominal_24h: {horizon_hours: 24, bounded: false}
+  bounded_6h: {horizon_hours: 6, bounded: true}
+  bounded_24h: {horizon_hours: 24, bounded: true}
+modeled_equipment:
+  source: engineering assumptions frozen before any BDG2 dispatch result; NOT surveyed installed plant
+  sizing_reference: complete aggregate source-local 2016 readings before either conditional clock mapping
+  grid_import_times_electric_peak: 1.20
+  grid_export_times_electric_peak: 0.50
+  chp_heat_times_heat_peak: 0.70
+  heat_pump_heat_times_heat_peak: 0.70
+  battery_energy_hours_at_electric_peak: 0.80
+  battery_power_times_electric_peak: 0.40
+  thermal_energy_hours_at_heat_peak: 2.00
+  thermal_power_times_heat_peak: 0.50
+  chp_heat_to_power_ratio: 1.20
+  chp_electric_efficiency_lhv: 0.40
+  battery_charge_discharge_efficiency: 0.95
+  thermal_charge_discharge_efficiency: 0.95
+  battery_hourly_self_discharge: 0.0005
+  thermal_hourly_heat_loss: 0.002
+  soc_min: 0.10
+  soc_max: 0.90
+  soc_initial: 0.50
+  fixed_cop: 3.0
+  pv_capacity_mw: 0.0
+  wind_capacity_mw: 0.0
+  explanation: >
+    A smaller electricity-dominant building cluster, unlike the heat-heavy
+    German synthetic park. Capacities express transparent peak fractions and
+    storage durations, not fitted performance optima. No renewable measurements
+    exist for these selected buildings, so neither German profiles nor invented
+    PV/wind production are assigned. COP is an assumed scenario constant.
+uncertainty_reference: configs/physical_backup_development.yaml
+cost_reference: configs/behavior_policies.yaml
+cost_interpretation: shared synthetic EUR time-of-use schedule in UTC; NOT observed UK tariffs or market forecast data
+limits:
+  - Development-only on 2016; 2017 controller evaluation remains reserved.
+  - Two conditional meter clocks, not a claim of verified physical UTC.
+  - Measured demand plus modeled devices; no field deployment or measured equipment validation.
+  - Same bounded comparator as case A, not a new algorithm or learned-method advantage.
+  - One disturbance seed; final multi-seed inference, COP/sizing and storage-duration sensitivity remain open.

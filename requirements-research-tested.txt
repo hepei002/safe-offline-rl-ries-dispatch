@@ -1,0 +1,14 @@
+# Exact CPU experiment runtime observed on 2026-11-26.
+# Python 3.10.9, Windows 11 (Windows kernel 10.0.22631).
+# These pins document the tested environment; they are not newest-version recommendations.
+torch==1.12.1
+numpy==1.23.5
+pandas==1.5.3
+scipy==1.10.0
+scikit-learn==1.2.1
+matplotlib==3.7.0
+gymnasium==0.29.1
+pyarrow==14.0.2
+PyYAML==6.0
+pytest==7.1.2
+requests==2.28.1

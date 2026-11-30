@@ -1,0 +1,44 @@
+name: causal_forecast_control_v1
+forecast_diagnostic: analysis/causal_forecast_diagnostic_v1
+cases: [germany_2018, robin_gmt_2016, robin_civil_2016]
+date_rule: identical_twelve_monthly_dates_in_verified_forecast_diagnostic_no_replacement
+plant_conditions:
+  - {name: nominal_storage, storage_capacity_factor: 1.0, storage_efficiency_factor: 1.0}
+  - {name: reduced_storage, storage_capacity_factor: 0.85, storage_efficiency_factor: 0.85}
+controllers: [raw_nominal_mpc, robust_mpc, cached_only, mip_correction, cached_lp_correction]
+proposal: same_nominal_MPC_for_the_two_corrections_not_a_learned_policy
+relative_correction_upper_cost_allowance: 0.05
+sensor_error: 0.0
+extra_exogenous_perturbations: none
+episode_hours: 24
+envelope_reference: configs/physical_backup_development.yaml
+cost_reference: configs/behavior_policies.yaml
+results_dir: results/jes_rebuild/causal_forecast_control_v1
+expected_declared_entries: 360
+expected_executed_episodes: 320
+expected_ineligible_entries: 40
+scope: >
+  Fixed past-only lag forecasts already produced and verified in the forecast
+  diagnostic. Actual public historical covariates are separate simulator
+  inputs, NOT forecasts multiplied by a newly invented error process. Reuse
+  the verified 32 eligible clock-view dates and retain four ineligible dates
+  without replacement. Both storage conditions keep power, retention, COP,
+  CHP, heat pump and grid equipment unchanged. The German heat/COP and all
+  installed devices remain modeled; Robin COP is assumed constant. No extra
+  random errors or seeds are generated. Same reported energies, previous
+  measured CHP/HP outputs and frozen nominal trajectory are available to all
+  deployable controls. Hidden current/future actual loads and true capacities
+  or efficiencies enter only simulation and audit.
+endpoints:
+  - separate_electric_and_heat_unserved_energy
+  - aggregate_model_joint_physical_event_rate
+  - requested_vs_executed_storage_power_gap_each_carrier
+  - actual_full_inventory_settled_cost_and_predicted_upper_budget_separately
+  - exogenous_episode_coverage_and_storage_information_coverage_separately
+  - initial_admission_solver_rejection_and_all_uncertified_fallbacks
+limits:
+  - Not a new forecast model, calibration study, field trial or learned-policy adequacy test.
+  - Two Robin clocks represent one cluster, not independent deployment sites.
+  - Engineering forecast-box coverage is not assumed; uncovered failures remain in primary reporting.
+  - A conditional storage-command guarantee does not imply covered demand or actual-cost bounds.
+  - This protocol is a new historical-forecast control experiment, not relabelled V2.1 controlled-perturbation output.

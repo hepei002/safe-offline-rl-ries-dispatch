@@ -1,0 +1,32 @@
+name: storage_admission_sensitivity_v1
+cases: [germany_2018, robin_gmt_2016]
+months: [1, 4, 7, 10]
+date_rule: corresponding_earliest_predeclared_monthly_development_date_no_outcome_selection
+scenarios: [in_distribution, compound_stress]
+battery_energy_factors: [0.25, 0.5, 1.0, 2.0]
+thermal_energy_factors: [0.25, 0.5, 1.0, 2.0]
+relative_meter_error_bounds: [0.0, 0.09, 0.18]
+reported_energy_fraction_of_nominal_capacity: 0.50
+capacity_lower_factor: 0.80
+envelope_reference: configs/physical_backup_development.yaml
+cost_reference: configs/behavior_policies.yaml
+output_dir: analysis/storage_admission_sensitivity_v1
+expected_problems: 768
+scope: >
+  Initial 24h robust admission and conservative inventory-settled reference
+  cost only. No controller rollout, actor, actual hidden state or disturbance
+  seed. V2.1 model and strict acceptance tolerances unchanged. Existing plant
+  power and all non-storage equipment fixed; only nominal store energy sizes
+  and assumed meter-error bounds vary. The report is held at 0.50 nominal
+  capacity, NOT asserted to equal the actual true SOC.
+endpoints:
+  - verified_all_horizon_hard_admission
+  - admitted_reference_upper_cost_eur
+  - restoration_electric_and_heat_shortfall_separately
+  - strict_solver_failure_and_numeric_refinement_counts
+limits:
+  - Engineering sensitivity bounds, not calibrated measurement uncertainty.
+  - Admission fractions over four development dates are descriptive, not failure probabilities.
+  - A larger store also changes possible initial inventory; common endpoint valuation must be retained.
+  - Initial admission does not establish closed-loop forecast coverage or deployment safety.
+  - No claim that this sizing analysis is an independent learned-algorithm contribution.

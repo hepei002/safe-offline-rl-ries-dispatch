@@ -1,0 +1,23 @@
+name: corrected_gate_attribution_v1
+dataset_dir: data/processed/offline_yearround_v3
+policy_dir: results/epsr_rebuild/reference_yearround_v3/expert_mixed
+output_dir: results/epsr_rebuild/corrected_gate_attribution_v1
+algorithm: td3_bc
+checkpoints: [1000, 5000]
+seeds: [0, 1]
+dates: first_of_three_validation_starts_in_each_2018_month
+scenarios: [in_distribution, compound_stress]
+mismatches: [matched, load_underforecast_20, compound_mismatch]
+modes: [raw, full_backup, shortfall_only, fixed_alpha, simplex_switch, behavior_fallback, support_aware, random_reference_score]
+behavior_checkpoint: 1000
+fixed_alpha: 0.5
+backup_horizon_hours: 1
+risk_reference: corrected_expert_training_only_3456
+risk_thresholds: training_p90_and_training_p99_floor_1p25
+scope: >
+  Development attribution replay, not final model selection, ten-seed evidence,
+  recursive safety, network validation or unseen-year confirmation. The shared
+  independent backup is nominal, inventory-valued and direction-binary. The
+  existing gate and greedy nominal supply veto are otherwise retained. Ramps
+  are audited, not silently counted as guaranteed by that old veto. Random
+  reference scores are causal but do NOT match realized intervention budgets.

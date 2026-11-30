@@ -1,0 +1,11 @@
+name: bdg2_reserved_analysis_v1
+confirmation_reference: configs/bdg2_reserved_confirmation_v1.yaml
+bootstrap_replicates: 10000
+bootstrap_seed: 20261127
+primary_unit: independent_training_seed_after_averaging_the_fixed_12_dates_and_2_storage_conditions
+clock_rule: report_separately_as_two_views_of_one_cluster_never_pool_as_independent_sites
+scope: >
+  Conditional-on-this-calendar training-seed percentile resampling intervals;
+  no random-date sampling, field reliability probability or empirical box calibration.
+  Paired contrasts retain non-admission, uncovered and fallback episodes.
+  Shared deterministic baselines are joined, not counted as independent repeats.

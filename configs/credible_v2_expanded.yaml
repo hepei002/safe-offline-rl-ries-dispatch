@@ -1,0 +1,36 @@
+name: credible_v2_expanded_development
+results_dir: results/jes_rebuild/credible_v2_expanded
+cases:
+  germany_2018:
+    scenarios: [in_distribution, load_up_20, renewable_down_20, cold_wave, equipment_degradation, compound_stress]
+  robin_gmt_2016:
+    scenarios: [in_distribution, load_up_20, cold_wave, equipment_degradation, compound_stress]
+  robin_civil_2016:
+    scenarios: [in_distribution, load_up_20, cold_wave, equipment_degradation, compound_stress]
+noise_seeds: [0, 1]
+actor_seeds: [0, 1]
+checkpoint: 1000
+algorithm: td3_bc
+policy_dir: results/epsr_rebuild/reference_causal_context_v1/expert_mixed/td3_bc
+mismatches: [matched, load_underforecast_20, compound_mismatch]
+baseline_modes: [mpc, cached_only]
+proposal_modes: [raw, mip, cached_lp]
+proposal_sources: [learned, nominal_mpc]
+relative_cost_budget: 0.05
+lp_time_limit_s: 10.0
+uncertainty_reference: configs/physical_backup_development.yaml
+date_rule: earliest predeclared complete development/validation date of each month, no performance selection
+scope: >
+  Expanded DEVELOPMENT, not the final ten-seed confirmation. German 2018
+  held-out calendar and BDG2 2016 development inputs only; no BDG2 2017
+  controller outcome enters selection. The two Robin clocks are sensitivity
+  views of one measured cluster, not two physical systems. Learned policies
+  are frozen German-model transfers to Robin, not separately trained Robin agents.
+timing_role: concurrent development workload; not an isolated speed or hard real-time benchmark
+limits:
+  - Cost budget refers to a conservative full inventory-settled objective, not regret versus realized MPC cost.
+  - The LP minimum is within a proposal-selected first direction and cached future directions, not a global mixed-integer minimum.
+  - Cached-only is a strong open-loop physical comparator; do not omit it.
+  - Initial infeasible cases and uncertified fallback outcomes remain in primary reporting.
+  - Perfect constructed nominal profiles in matched cases are not archived operational forecasts.
+  - No field, hydraulic, AC, unit-commitment or infinite-horizon guarantee.

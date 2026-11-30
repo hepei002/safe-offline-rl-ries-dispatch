@@ -1,0 +1,26 @@
+# This branch deliberately publishes only source/configuration and aggregates.
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.venv/
+env/
+/data/
+/results/
+/outputs/
+/tmp/
+/temp/
+/manuscript/
+/submit*/
+**/manuscript/
+**/submit*/
+*.pt
+*.parquet
+*.npz
+*.pdf
+*.docx
+*.tex
+*.bib
+*.aux
+*.log
+*.synctex.gz

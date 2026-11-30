@@ -1,0 +1,21 @@
+schema_version: 3
+name: yearround_2018_common_budget_after_boundary_fix_v3
+output_dir: data/processed/offline_yearround_v3
+year: 2018
+expert_days_per_month: 15
+selection: evenly_spaced_day_numbers_1_through_month_length_minus_2
+mixed_positions_within_month: [0, 3, 7, 11, 14]
+validation_positions_within_month: [5, 7, 9]
+mixed_policies: [rolling_mpc, noisy_rolling_mpc, rule_based, safe_random]
+mixed_policy_assignment: global_monthly_slot_index_modulo_four
+expert_policy: perfect_information_lp
+episode_hours: 24
+lookahead_hours: 47
+generation_seed: 20261126
+cost_semantics: legacy_operating_reward_with_explicit_full_cost_columns
+inventory_settlement: applied_by_training_protocol_not_raw_log
+environment_revision: standing_loss_check_before_exchange_not_post_discharge_roundoff
+interpretation: >
+  Identical annual dates and action-generating policies to v2, regenerated after
+  correcting the floating-point lower-SOC-bound discharge cancellation defect.
+  V2 and older numerical safety rates are quarantined, not pooled with this version.

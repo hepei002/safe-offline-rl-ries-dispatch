@@ -1,0 +1,23 @@
+name: bdg2_candidate_qualification_v1
+source_dir: data/raw/bdg2_9b97ccbe
+output_dir: analysis/bdg2_candidate_qualification_v1
+selection_year_local: 2016
+reserved_evaluation_year_local: 2017
+minimum_joint_coverage: 0.95
+minimum_monthly_joint_coverage: 0.80
+buildings_per_site: 3
+preferred_site: Robin
+heat_meter_order: [hotwater, steam]
+case_selection: >
+  Select by 2016 input-data coverage only, never by 2017 demand values or any
+  controller result. Prefer Robin (Europe/London) if three buildings qualify;
+  otherwise choose the site with most eligible buildings, breaking ties by ID.
+  Within a site rank joint coverage descending then building ID. Use one heat
+  meter per building, preferring hot water if it passes; never sum hotwater and
+  steam for the same building. This is a measured-demand benchmark with modeled
+  equipment, not a field deployment or a measured device-parameter dataset.
+timestamp_rule: >
+  Source timestamps are naive local times. Before simulation, use supplied site
+  timezone, mark ambiguous/nonexistent DST rows instead of guessing their UTC
+  identity, and use only complete UTC episodes/lookaheads. Do not promise a
+  gap-free physical-time series from an ambiguous civil-time archive.
