@@ -1,6 +1,18 @@
-# Distribution-shift-aware safe offline RL for regional integrated energy dispatch
+# Integrated energy dispatch research — legacy and rebuilt versions
 
-This repository contains the code, configuration files, processed benchmark data, figures and LaTeX manuscript sources for an Applied Energy-style study on physics-constrained safe offline reinforcement learning for regional integrated electricity--heat system dispatch under distribution shift.
+This repository retains earlier research versions and a separate rebuilt storage-command study. Manuscripts and submission materials are not included in the current repository tree.
+
+## Current rebuilt software and aggregate results
+
+The rebuilt implementation is on the exact tag [`jes-source-v1.0.0`](https://github.com/hepei002/safe-offline-rl-ries-dispatch/tree/jes-source-v1.0.0), commit `8de10574ff2e813afffa4fed47274911ccfd5b16`, with a [versioned release](https://github.com/hepei002/safe-offline-rl-ries-dispatch/releases/tag/jes-source-v1.0.0).
+
+**Use that tag, not the legacy default-branch code, for the rebuilt storage-capacity/energy-reporting implementation.** This source/aggregate-only release supplies 333 files and 16 aggregate tables. It does not redistribute hourly inputs, offline transitions, trained weights, per-step traces or solver arrays while downstream sharing terms are clarified. The full evidence bundle and saved-model replay are not claimed to be public. Its README records exact hashes, source attribution and verification limitations.
+
+The earlier positive support-gate claim is withdrawn. The rebuilt study does not claim a new general predictive safety filter, adequately trained RL, economic superiority over MPC, or field/network certification. The two Robin clock views describe one cluster.
+
+## Legacy versions
+
+The paths and quick-start instructions below describe the older default-branch implementation. Tags `Tag1`/`Tag2` and DOI `10.5281/zenodo.21381039` identify that legacy release, not `jes-source-v1.0.0`. Original history is retained; the new source release is isolated on its own branch.
 
 Public repository: <https://github.com/hepei002/safe-offline-rl-ries-dispatch>  
 Archived release DOI: <https://doi.org/10.5281/zenodo.21381039>
@@ -17,7 +29,6 @@ tests/                   Unit/regression tests for core modelling components
 data/processed/          Small derived benchmark tables and metadata intended for reproducibility
 docs/                    Data provenance, model equations, experiment logs and release notes
 results/                 CSV summaries and manuscript-ready figures, excluding large TIFF files
-manuscript/latex/        Elsevier/Applied Energy LaTeX manuscript source
 ```
 
 The repository intentionally excludes large third-party raw data files, intermediate data, local build folders, Python caches and high-resolution TIFF exports. See [data/README.md](data/README.md) and [docs/reproducibility_guide.md](docs/reproducibility_guide.md) for the reproduction workflow.
